@@ -47,12 +47,12 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	public UserDetailsService userDetailsService() {
+	UserDetailsService userDetailsService() {
 		return new CustomUserDetailsService();
 	}
 
 	@Bean
-	public AuthenticationProvider authenticationProvider(CustomUserDetailsService userDetailsService,
+	AuthenticationProvider authenticationProvider(CustomUserDetailsService userDetailsService,
 			PasswordEncoder passwordEncoder) {
 		DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
 		provider.setPasswordEncoder(passwordEncoder);
